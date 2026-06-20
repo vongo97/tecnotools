@@ -32,7 +32,7 @@ export async function GET(request: Request) {
       select: { id: true, title: true, price: true, category: { select: { name: true } } },
     });
 
-    const clicksByProduct = clicksByProductRaw.map((group) => {
+    const clicksByProduct = clicksByProductRaw.map((group: { productId: string; _count: { id: number } }) => {
       const prod = products.find((p) => p.id === group.productId);
       return {
         id: group.productId,
