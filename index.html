@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DealsFlow - Directorio Premium de Productos de Afiliados</title>
+    <!-- Meta tags de SEO -->
+    <meta name="description" content="Encuentra las mejores ofertas recomendadas en tecnología, hogar inteligente y productividad. Productos verificados con valoraciones reales.">
+    <meta name="keywords" content="ofertas, tecnología, hogar inteligente, productividad, recomendados, gadgets">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#0b1329',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Efecto de cristal esmerilado para el header */
+        .glass-header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Animaciones personalizadas */
+        .heart-bounce {
+            animation: bounce 0.3s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen selection:bg-emerald-500 selection:text-white">
+
+    <!-- HEADER STICKY -->
+    <header class="glass-header border-b border-slate-200/80 sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:bg-emerald-500 transition-colors duration-300">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+                        Deals<span class="text-emerald-600">Flow</span>
+                    </span>
+                </a>
+
+                <!-- Buscador del Header (Escritorio/Tablet) -->
+                <div class="hidden md:flex flex-1 max-w-md relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </div>
+                    <input type="text" id="desktopSearchInput" placeholder="Buscar productos por marca, nombre o detalles..." 
+                        class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm">
+                </div>
+
+                <!-- Botones y Acciones del Header -->
+                <div class="flex items-center gap-3">
+                    <!-- Switch de Favoritos -->
+                    <button id="favoritesToggleBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-slate-700 hover:text-emerald-600 transition-all text-sm font-medium shadow-sm active:scale-95">
+                        <div class="relative">
+                            <i data-lucide="heart" id="headerHeartIcon" class="w-5 h-5 text-slate-400 hover:text-rose-500 transition-colors duration-300"></i>
+                            <span id="favoritesBadge" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center opacity-0 scale-50 transition-all duration-300">0</span>
+                        </div>
+                        <span class="hidden sm:inline" id="favoritesBtnText">Mis Favoritos</span>
+                    </button>
+
+                    <!-- Selector de Categorías Móvil -->
+                    <div class="relative inline-block md:hidden shrink-0">
+                        <button id="mobileFilterBtn" class="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-emerald-600 transition-all shadow-sm active:scale-95">
+                            <i data-lucide="filter" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Buscador y filtro móvil expandido -->
+            <div class="md:hidden pb-4 pt-1 flex gap-2">
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                    <input type="text" id="mobileSearchInput" placeholder="Buscar productos..." 
+                        class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- HERO SECTION -->
+        <section class="relative bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <!-- Círculos decorativos de fondo -->
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl"></div>
+            
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-6 uppercase tracking-wider">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ofertas verificadas diariamente
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Encuentra las mejores herramientas y gadgets al <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">mejor precio</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 mb-8 max-w-2xl mx-auto font-light leading-relaxed">
+                    Explora nuestro directorio cuidadosamente seleccionado de productos recomendados de alta calidad para potenciar tu productividad, hogar y estilo de vida tecnológico.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#directory" class="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-emerald-600/30 hover:shadow-emerald-500/40 text-center active:scale-95 flex items-center justify-center gap-2 group">
+                        Ver Ofertas
+                        <i data-lucide="arrow-down" class="w-5 h-5 group-hover:translate-y-1 transition-transform duration-300"></i>
+                    </a>
+                    <a href="#how-it-works" class="w-full sm:w-auto px-8 py-4 bg-slate-800 hover:bg-slate-700/80 text-slate-200 hover:text-white font-semibold rounded-xl transition-all duration-300 text-center border border-slate-700 hover:border-slate-600 active:scale-95">
+                        ¿Cómo funciona?
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER IN-LINE CAPTACIÓN DE LEADS -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 -mt-8 relative z-20">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/60 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+                <!-- Decoración -->
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-50 rounded-full blur-3xl"></div>
+                
+                <div class="flex-1 relative z-10">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 uppercase tracking-wide">Gratis hoy</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Los 10 Gadgets Definitivos de 2026</h3>
+                    <p class="text-slate-500 max-w-lg">Descarga nuestra guía en PDF y descubre cómo duplicar tu productividad desde casa con herramientas que cuestan menos de $50.</p>
+                </div>
+                
+                <form id="inlineLeadForm" class="w-full md:w-auto flex flex-col sm:flex-row gap-3 relative z-10 shrink-0">
+                    <input type="email" required placeholder="Tu mejor correo electrónico" 
+                        class="w-full sm:w-72 px-4 py-3.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all shadow-sm">
+                    <button type="submit" class="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition-all shadow-md active:scale-95 whitespace-nowrap flex items-center justify-center gap-2">
+                        Descargar Guía
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DIRECTORIO -->
+        <section id="directory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            
+            <!-- TÍTULO DE LA SECCIÓN Y CONTROLES -->
+            <div class="border-b border-slate-200 pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Directorio de Productos</h2>
+                    <p class="text-slate-500 mt-1" id="resultsCounter">Mostrando todos los productos disponibles</p>
+                </div>
+                
+                <!-- Controles: Ordenar y Reset -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Dropdown Ordenar -->
+                    <div class="flex items-center gap-2">
+                        <label for="sortBySelect" class="text-sm font-medium text-slate-500 shrink-0">Ordenar por:</label>
+                        <select id="sortBySelect" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium cursor-pointer shadow-sm">
+                            <option value="featured">Recomendados (Destacados)</option>
+                            <option value="rating">Mayor Calificación</option>
+                            <option value="price-asc">Precio: Bajo a Alto</option>
+                            <option value="price-desc">Precio: Alto a Bajo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENEDOR PRINCIPAL: FILTROS + GRID -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                
+                <!-- BARRA LATERAL FILTROS (ESCRITORIO) -->
+                <aside class="hidden lg:block space-y-6">
+                    <div>
+                        <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Categorías</h3>
+                        <div class="space-y-1" id="categoryDesktopList">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+                        <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-2 mb-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                            Garantía de Enlace Seguro
+                        </h4>
+                        <p class="text-xs text-emerald-700 leading-relaxed">
+                            Todos los enlaces externos son redirigidos de forma segura. Colaboramos con tiendas verificadas como Amazon para asegurar la mejor experiencia de compra.
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- PANEL DE FILTROS MÓVIL (TABS HORIZONTALES) -->
+                <div class="lg:hidden w-full overflow-x-auto pb-2 -mt-4 mb-2 flex gap-2 no-scrollbar" id="categoryMobileList">
+                    <!-- Inyectado por JS -->
+                </div>
+
+                <!-- CONTENEDOR DEL GRID DE PRODUCTOS -->
+                <div class="lg:col-span-3">
+                    
+                    <!-- Estado Vacío (Empty State) -->
+                    <div id="emptyState" class="hidden flex-col items-center justify-center py-16 px-4 text-center bg-white border border-slate-200 rounded-3xl shadow-sm">
+                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 mb-4">
+                            <i data-lucide="info" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">No se encontraron productos</h3>
+                        <p class="text-slate-500 max-w-sm mt-1 mb-6">Prueba a cambiar los filtros de categoría, limpiar tu búsqueda o desmarcar la vista de favoritos.</p>
+                        <button id="resetFiltersBtn" class="px-5 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition-all duration-300">
+                            Restablecer todos los filtros
+                        </button>
+                    </div>
+
+                    <!-- Grid de Tarjetas -->
+                    <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 transition-all duration-300">
+                        <!-- Inyectado dinámicamente por JS -->
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN CÓMO FUNCIONA -->
+        <section id="how-it-works" class="bg-white border-t border-slate-200 py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl tracking-tight">¿Cómo funciona DealsFlow?</h2>
+                    <p class="text-lg text-slate-500 mt-4 leading-relaxed">Simplificamos tu proceso de decisión de compra mostrándote únicamente lo mejor.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                            <i data-lucide="check-circle" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">1. Selección Rigurosa</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+                            Analizamos cientos de valoraciones y datos de ventas para seleccionar únicamente los productos con mejores calificaciones y beneficios reales.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                            <i data-lucide="search" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">2. Filtra y Compara</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+                            Utiliza nuestro motor de búsqueda en tiempo real, guarda tus favoritos para comparar más tarde y filtra por categorías que te interesen.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                            <i data-lucide="external-link" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">3. Compra Segura</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+                            Cuando encuentres el producto ideal, redirígete con un enlace seguro directo al minorista oficial para finalizar tu compra con tranquilidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER & DISCLAIMER DE AFILIADO -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800">
+        <!-- Banner del Disclaimer -->
+        <div class="bg-slate-950 border-b border-slate-800/60 py-6 px-4">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-4 text-center md:text-left justify-between">
+                <div class="flex items-start gap-3 max-w-3xl">
+                    <i data-lucide="info" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <strong class="text-slate-300">Divulgación de Afiliados:</strong> En DealsFlow participamos en programas de afiliados (como Amazon Services LLC Associates Program, entre otros). Esto significa que recibimos una comisión por las compras elegibles realizadas a través de nuestros enlaces recomendados, sin ningún costo adicional para ti. Esto nos ayuda a mantener el sitio web gratuito e independiente.
+                    </p>
+                </div>
+                <div class="text-xs text-slate-500 shrink-0 font-medium">
+                    © 2026 DealsFlow Inc.
+                </div>
+            </div>
+        </div>
+
+        <!-- Links e información del Footer -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Logo & Brand info -->
+                <div class="md:col-span-2 space-y-4">
+                    <a href="#" class="flex items-center gap-2 group w-fit">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-tight">
+                            Deals<span class="text-emerald-500">Flow</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Tu destino confiable para descubrir las mejores ofertas y productos recomendados del mercado. Curación experta y enlaces seguros.
+                    </p>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Secciones</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#directory" class="hover:text-emerald-500 transition-colors">Directorio</a></li>
+                        <li><a href="#how-it-works" class="hover:text-emerald-500 transition-colors">Cómo funciona</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Volver arriba</a></li>
+                    </ul>
+                </div>
+
+                <!-- Soporte Legal -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Legal</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Contacto de Afiliación</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Divisor inferior -->
+            <div class="border-t border-slate-800 mt-12 pt-6 text-center text-xs text-slate-500">
+                <p>Desarrollado con pasión. Diseñado para ofrecer una navegación e-commerce premium.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE VISTA RÁPIDA (QUICK VIEW) -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 overflow-y-auto hidden opacity-0 transition-opacity duration-300 pointer-events-none" role="dialog" aria-modal="true">
+        
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"></div>
+
+        <!-- Modal Contenedor -->
+        <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-6">
+            
+            <div class="relative bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-2xl sm:w-full border border-slate-100 flex flex-col md:flex-row max-h-[90vh] md:max-h-none overflow-y-auto md:overflow-visible">
+                
+                <!-- Botón de Cerrar Modal -->
+                <button id="closeModalBtn" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-colors shadow-sm active:scale-95">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Lado Izquierdo: Imagen -->
+                <div class="w-full md:w-1/2 relative bg-slate-100 flex items-center justify-center min-h-[250px] md:min-h-full">
+                    <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover">
+                    <span id="modalProductCategory" class="absolute top-4 left-4 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-slate-800 shadow-sm border border-slate-200/40">
+                        Categoría
+                    </span>
+                </div>
+
+                <!-- Lado Derecho: Contenido -->
+                <div class="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <!-- Rating y Badge Destacado -->
+                        <div class="flex items-center justify-between gap-4 mb-3">
+                            <div class="flex items-center gap-1">
+                                <div class="flex text-amber-400" id="modalStarsContainer">
+                                    <!-- Inyectado por JS -->
+                                </div>
+                                <span id="modalProductRating" class="text-xs font-semibold text-slate-500 ml-1">4.8</span>
+                            </div>
+                            <span id="modalFeaturedBadge" class="hidden inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+                                Destacado
+                            </span>
+                        </div>
+
+                        <!-- Título -->
+                        <h3 id="modalProductTitle" class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-tight">
+                            Título del Producto
+                        </h3>
+
+                        <!-- Precio -->
+                        <div class="text-2xl font-extrabold text-slate-900 mb-4" id="modalProductPrice">
+                            $0.00
+                        </div>
+
+                        <!-- Descripción larga -->
+                        <p id="modalProductDescription" class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Descripción detallada del producto.
+                        </p>
+
+                        <!-- Especificaciones Rápidas -->
+                        <div class="border-t border-slate-100 pt-4 mb-6">
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Especificaciones destacadas</h4>
+                            <ul id="modalSpecsList" class="space-y-1.5 text-xs text-slate-600">
+                                <!-- Inyectado por JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex items-center gap-3">
+                        <button id="modalFavoriteBtn" class="p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-slate-700 hover:text-rose-500 transition-colors shadow-sm active:scale-95">
+                            <i data-lucide="heart" id="modalHeartIcon" class="w-5 h-5 transition-colors duration-300"></i>
+                        </button>
+                        <a id="modalBuyLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 px-5 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-emerald-600/20 hover:shadow-emerald-500/30 text-center active:scale-95 flex items-center justify-center gap-2 group">
+                            <span>Ver Oferta</span>
+                            <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE INTENCIÓN DE SALIDA (LEAD MAGNET) -->
+    <div id="exitIntentModal" class="fixed inset-0 z-[60] overflow-y-auto hidden opacity-0 transition-opacity duration-300 pointer-events-none" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm transition-opacity duration-300" id="exitIntentBackdrop"></div>
+
+        <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-6 relative">
+            <div class="relative bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:max-w-lg w-full border border-slate-100 scale-95 opacity-0" id="exitIntentContent">
+                
+                <!-- Botón Cerrar -->
+                <button id="closeExitIntentBtn" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-colors shadow-sm active:scale-95">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="p-8 sm:p-10 text-center relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-emerald-100 rounded-full blur-3xl opacity-50"></div>
+                    
+                    <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6 relative">
+                        <i data-lucide="gift" class="w-10 h-10 text-emerald-600"></i>
+                        <span class="absolute -top-1 -right-1 w-6 h-6 bg-amber-400 rounded-full flex items-center justify-center border-2 border-white text-white">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                        </span>
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold text-slate-900 mb-3">¡Espera un momento!</h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Antes de que te vayas, llévate nuestra <strong>Guía Premium 2026</strong>. Los 10 accesorios que transformarán tu escritorio, totalmente gratis.</p>
+
+                    <form id="exitIntentForm" class="flex flex-col gap-3">
+                        <input type="email" required placeholder="Ingresa tu correo electrónico" 
+                            class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all shadow-sm text-center">
+                        <button type="submit" class="w-full px-6 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-emerald-600/30 active:scale-95 text-lg">
+                            Sí, quiero mi guía gratis
+                        </button>
+                        <button type="button" id="declineOfferBtn" class="mt-2 text-sm text-slate-400 hover:text-slate-600 underline decoration-slate-300 transition-colors">
+                            No gracias, prefiero perderme las ofertas.
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+        <!-- Inyectado dinámicamente por JS -->
+    </div>
+
+    <!-- JAVASCRIPT DE LA APLICACIÓN -->
+    <script>
+        // --- 1. MOCK DATA DE PRODUCTOS ---
+        const products = [
+            {
+                id: "prod-01",
+                title: "Sony WH-1000XM4 Auriculares Inalámbricos",
+                description: "Auriculares circumaurales de diadema cerrados con cancelación de ruido activa líder del sector, hasta 30 horas de autonomía y control táctil inteligente.",
+                price: 278.00,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+                category: "Tecnología",
+                affiliateLink: "https://amazon.com/dp/B08C5FMDBX",
+                isFeatured: true,
+                rating: 4.8,
+                specs: [
+                    "Cancelación de Ruido Activa de Nivel Premium",
+                    "Batería de larga duración: hasta 30 horas",
+                    "Sensor de proximidad para pausa inteligente",
+                    "Conectividad Bluetooth Multipunto integrada"
+                ]
+            },
+            {
+                id: "prod-02",
+                title: "Keychron K2 Teclado Mecánico Inalámbrico",
+                description: "Teclado mecánico retroiluminado compacto del 75% con interruptores mecánicos Gateron, compatible con sistemas Mac, iOS y Windows sin complicaciones.",
+                price: 89.99,
+                image: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80",
+                category: "Tecnología",
+                affiliateLink: "https://amazon.com/dp/B07QBPDWLS",
+                isFeatured: false,
+                rating: 4.6,
+                specs: [
+                    "Distribución compacta del 75% (84 teclas)",
+                    "Retroiluminación RGB de alta visibilidad",
+                    "Conectividad inalámbrica y por cable USB-C",
+                    "Batería recargable gigante de 4000mAh"
+                ]
+            },
+            {
+                id: "prod-03",
+                title: "Enchufe Inteligente TP-Link Kasa Smart",
+                description: "Enchufe inteligente WiFi con monitoreo de energía en tiempo real, control por voz compatible con Alexa y Google Home, ideal para automatizar tu hogar.",
+                price: 19.99,
+                image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80",
+                category: "Hogar Inteligente",
+                affiliateLink: "https://amazon.com/dp/B07B8W2KHZ",
+                isFeatured: false,
+                rating: 4.5,
+                specs: [
+                    "Conexión directa a WiFi 2.4GHz sin Hub",
+                    "Monitoreo de energía exacto en App",
+                    "Control por comandos de voz manos libres",
+                    "Temporizadores y programación diaria"
+                ]
+            },
+            {
+                id: "prod-04",
+                title: "Lámpara de Escritorio LED Inteligente Xiaomi",
+                description: "Lámpara de diseño minimalista con ajuste de temperatura de color y brillo mediante App, óptima protección ocular contra la luz azul y parpadeos.",
+                price: 39.99,
+                image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+                category: "Hogar Inteligente",
+                affiliateLink: "https://amazon.com/dp/B51627819G",
+                isFeatured: true,
+                rating: 4.7,
+                specs: [
+                    "Diseño minimalista galardonado con bisagra",
+                    "Modos preconfigurados: Lectura, PC, Niño",
+                    "Control total a través de la App Mi Home",
+                    "CRI (Índice de reproducción cromática) elevado"
+                ]
+            },
+            {
+                id: "prod-05",
+                title: "Rocketbook Cuaderno Inteligente Reutilizable",
+                description: "Cuaderno digital de 36 páginas cuadriculadas ecológico. Escribe con bolígrafo Pilot FriXion, escanea tus notas a la nube y bórralo con un paño húmedo.",
+                price: 34.00,
+                image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80",
+                category: "Productividad",
+                affiliateLink: "https://amazon.com/dp/B071Y3MSRK",
+                isFeatured: false,
+                rating: 4.4,
+                specs: [
+                    "36 páginas reutilizables de cuadrícula",
+                    "Escaneo instantáneo mediante App móvil",
+                    "Subida directa a Drive, Dropbox, iCloud",
+                    "Bolígrafo Pilot FriXion y paño incluidos"
+                ]
+            },
+            {
+                id: "prod-06",
+                title: "Logitech MX Master 3S Ratón Inalámbrico",
+                description: "Ratón ergonómico avanzado de alta precisión con sensor de 8000 DPI, clics sumamente silenciosos y rueda de desplazamiento MagSpeed electromagnética.",
+                price: 99.99,
+                image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80",
+                category: "Productividad",
+                affiliateLink: "https://amazon.com/dp/B09HM94VDS",
+                isFeatured: true,
+                rating: 4.9,
+                specs: [
+                    "Sensor óptico de 8000 DPI para cualquier superficie",
+                    "Botones con clics un 90% más silenciosos",
+                    "Desplazamiento MagSpeed ultra rápido y preciso",
+                    "Ergonomía superior para soporte de la palma"
+                ]
+            },
+            {
+                id: "prod-07",
+                title: "Humidificador Ultrasónico Levoit Classic 300S",
+                description: "Humidificador de niebla fría inteligente de 6 litros para habitaciones grandes, control inteligente por App y Alexa, sensor automático y modo sueño.",
+                price: 49.99,
+                image: "https://images.unsplash.com/photo-1519183071298-a2962feb14f4?auto=format&fit=crop&w=600&q=80",
+                category: "Hogar Inteligente",
+                affiliateLink: "https://amazon.com/dp/B08P1CYC9D",
+                isFeatured: false,
+                rating: 4.5,
+                specs: [
+                    "Gran capacidad de 6L: hasta 60 horas de uso",
+                    "Sensor automático que ajusta el nivel óptimo",
+                    "Difusor de aceites esenciales integrado",
+                    "Ultra silencioso para dormitorio infantil"
+                ]
+            },
+            {
+                id: "prod-08",
+                title: "Cargador Rápido Anker GaNPrime 65W",
+                description: "Cargador de pared USB-C compacto de 3 puertos que ofrece una carga rápida y simultánea óptima para ordenadores portátiles, tablets y smartphones.",
+                price: 45.99,
+                image: "https://images.unsplash.com/photo-1616440347437-b1c73416efc2?auto=format&fit=crop&w=600&q=80",
+                category: "Tecnología",
+                affiliateLink: "https://amazon.com/dp/B0B255620M",
+                isFeatured: false,
+                rating: 4.8,
+                specs: [
+                    "Tecnología GaNPrime: ultra compacto y seguro",
+                    "Carga simultánea de 3 dispositivos a 65W",
+                    "ActiveShield 2.0 que monitoriza la temperatura",
+                    "Compatibilidad universal con USB-C y USB-A"
+                ]
+            }
+        ];
+
+        // --- 2. MANEJO DE ESTADOS DE LA APLICACIÓN ---
+        let currentSearchQuery = "";
+        let selectedCategory = "Todos";
+        let currentSortBy = "featured";
+        let showOnlyFavorites = false;
+        let activeModalProductId = null;
+
+        // Recuperar favoritos de localStorage
+        let favoriteProductIds = JSON.parse(localStorage.getItem('dealsflow_favorites')) || [];
+
+        // --- 3. SELECCIÓN DE ELEMENTOS DEL DOM ---
+        const productGrid = document.getElementById('productGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resultsCounter = document.getElementById('resultsCounter');
+        
+        const desktopSearchInput = document.getElementById('desktopSearchInput');
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        const sortBySelect = document.getElementById('sortBySelect');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        
+        const favoritesToggleBtn = document.getElementById('favoritesToggleBtn');
+        const favoritesBadge = document.getElementById('favoritesBadge');
+        const favoritesBtnText = document.getElementById('favoritesBtnText');
+        const headerHeartIcon = document.getElementById('headerHeartIcon');
+        
+        const categoryDesktopList = document.getElementById('categoryDesktopList');
+        const categoryMobileList = document.getElementById('categoryMobileList');
+
+        // Modal Elements
+        const quickViewModal = document.getElementById('quickViewModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalProductImage = document.getElementById('modalProductImage');
+        const modalProductCategory = document.getElementById('modalProductCategory');
+        const modalProductTitle = document.getElementById('modalProductTitle');
+        const modalProductPrice = document.getElementById('modalProductPrice');
+        const modalProductDescription = document.getElementById('modalProductDescription');
+        const modalSpecsList = document.getElementById('modalSpecsList');
+        const modalStarsContainer = document.getElementById('modalStarsContainer');
+        const modalProductRating = document.getElementById('modalProductRating');
+        const modalFeaturedBadge = document.getElementById('modalFeaturedBadge');
+        const modalFavoriteBtn = document.getElementById('modalFavoriteBtn');
+        const modalHeartIcon = document.getElementById('modalHeartIcon');
+        const modalBuyLink = document.getElementById('modalBuyLink');
+
+        const toastContainer = document.getElementById('toastContainer');
+
+        // --- 4. INICIALIZACIÓN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+
+        function initApp() {
+            renderFilters();
+            updateFavoritesUI();
+            renderProductGrid();
+            setupEventListeners();
+            initLeadCapture();
+            lucide.createIcons();
+        }
+
+        // --- SISTEMA DE CAPTACIÓN DE LEADS (FASE 1) ---
+        function initLeadCapture() {
+            const inlineForm = document.getElementById('inlineLeadForm');
+            const exitIntentModal = document.getElementById('exitIntentModal');
+            const exitIntentContent = document.getElementById('exitIntentContent');
+            const exitIntentForm = document.getElementById('exitIntentForm');
+            const closeExitIntentBtn = document.getElementById('closeExitIntentBtn');
+            const declineOfferBtn = document.getElementById('declineOfferBtn');
+            const exitIntentBackdrop = document.getElementById('exitIntentBackdrop');
+
+            // 1. Manejo del Pop-up de Exit Intent
+            const hasSeenLeadPopup = localStorage.getItem('dealsflow_lead_seen');
+            
+            const showExitIntent = () => {
+                if (!localStorage.getItem('dealsflow_lead_seen')) {
+                    exitIntentModal.classList.remove('hidden');
+                    // Forzar reflow
+                    void exitIntentModal.offsetWidth;
+                    exitIntentModal.classList.remove('opacity-0', 'pointer-events-none');
+                    exitIntentContent.classList.remove('scale-95', 'opacity-0');
+                    exitIntentContent.classList.add('scale-100', 'opacity-100');
+                    document.body.classList.add('overflow-hidden');
+                    
+                    // Marcar como visto para no volver a disparar incesantemente
+                    localStorage.setItem('dealsflow_lead_seen', 'true');
+                }
+            };
+
+            const hideExitIntent = () => {
+                exitIntentModal.classList.add('opacity-0', 'pointer-events-none');
+                exitIntentContent.classList.remove('scale-100', 'opacity-100');
+                exitIntentContent.classList.add('scale-95', 'opacity-0');
+                document.body.classList.remove('overflow-hidden');
+                setTimeout(() => {
+                    exitIntentModal.classList.add('hidden');
+                }, 300);
+            };
+
+            // Detectar mouseleave en la parte superior (intención de salida)
+            document.addEventListener('mouseleave', (e) => {
+                if (e.clientY < 0) {
+                    showExitIntent();
+                }
+            });
+
+            closeExitIntentBtn.addEventListener('click', hideExitIntent);
+            declineOfferBtn.addEventListener('click', hideExitIntent);
+            exitIntentBackdrop.addEventListener('click', hideExitIntent);
+
+            // Cerrar con Esc
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !exitIntentModal.classList.contains('hidden')) {
+                    hideExitIntent();
+                }
+            });
+
+            // 2. Manejo de Formularios (Simulación)
+            const handleFormSubmit = (e, formName) => {
+                e.preventDefault();
+                const input = e.target.querySelector('input[type="email"]');
+                const email = input.value;
+                
+                // Aquí iría la lógica fetch() hacia tu CRM (ActiveCampaign, etc.)
+                console.log(`[${formName}] Email capturado para la base de datos:`, email);
+                
+                showToast("¡Suscripción exitosa! Revisa tu bandeja de entrada en breve.", "success");
+                input.value = "";
+                
+                // Asegurar que no vea el pop-up de nuevo tras suscribirse
+                localStorage.setItem('dealsflow_lead_seen', 'subscribed');
+                
+                if (formName === 'ExitIntent') {
+                    hideExitIntent();
+                }
+            };
+
+            inlineForm.addEventListener('submit', (e) => handleFormSubmit(e, 'Inline'));
+            exitIntentForm.addEventListener('submit', (e) => handleFormSubmit(e, 'ExitIntent'));
+        }
+
+        // --- 5. RENDERIZADO DE FILTROS (CATEGORÍAS) ---
+        function getCategories() {
+            const categories = new Set(products.map(p => p.category));
+            return ["Todos", ...Array.from(categories)];
+        }
+
+        function renderFilters() {
+            const categories = getCategories();
+            
+            // Render Desktop (Sidebar)
+            categoryDesktopList.innerHTML = categories.map(cat => {
+                const isActive = selectedCategory === cat;
+                return `
+                    <button class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center justify-between group ${
+                        isActive 
+                        ? 'bg-emerald-50 text-emerald-700 border-l-4 border-emerald-600' 
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 border-l-4 border-transparent'
+                    }" onclick="setCategory('${cat}')">
+                        <span>${cat}</span>
+                        <span class="text-xs bg-slate-100 group-hover:bg-white text-slate-500 px-2 py-0.5 rounded-full transition-colors">
+                            ${cat === "Todos" ? products.length : products.filter(p => p.category === cat).length}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            // Render Mobile (Horizontal Tabs)
+            categoryMobileList.innerHTML = categories.map(cat => {
+                const isActive = selectedCategory === cat;
+                return `
+                    <button class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all border shrink-0 ${
+                        isActive 
+                        ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' 
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                    }" onclick="setCategory('${cat}')">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(category) {
+            selectedCategory = category;
+            renderFilters();
+            renderProductGrid();
+        }
+
+        // --- 6. LÓGICA DE FILTRADO Y ORDENACIÓN ---
+        function getFilteredAndSortedProducts() {
+            let result = [...products];
+
+            // 1. Filtrar por búsqueda
+            if (currentSearchQuery.trim() !== "") {
+                const query = currentSearchQuery.toLowerCase();
+                result = result.filter(p => 
+                    p.title.toLowerCase().includes(query) || 
+                    p.description.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query)
+                );
+            }
+
+            // 2. Filtrar por categoría
+            if (selectedCategory !== "Todos") {
+                result = result.filter(p => p.category === selectedCategory);
+            }
+
+            // 3. Filtrar por favoritos
+            if (showOnlyFavorites) {
+                result = result.filter(p => favoriteProductIds.includes(p.id));
+            }
+
+            // 4. Ordenar
+            if (currentSortBy === "price-asc") {
+                result.sort((a, b) => a.price - b.price);
+            } else if (currentSortBy === "price-desc") {
+                result.sort((a, b) => b.price - a.price);
+            } else if (currentSortBy === "rating") {
+                result.sort((a, b) => b.rating - a.rating);
+            } else {
+                // 'featured'
+                result.sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
+            }
+
+            return result;
+        }
+
+        // --- 7. RENDERIZADO DEL GRID DE PRODUCTOS ---
+        function renderProductGrid() {
+            const filteredProducts = getFilteredAndSortedProducts();
+            
+            // Actualizar contador
+            if (showOnlyFavorites) {
+                resultsCounter.textContent = `Mostrando ${filteredProducts.length} producto${filteredProducts.length === 1 ? '' : 's'} marcado${filteredProducts.length === 1 ? '' : 's'} como favorito${filteredProducts.length === 1 ? '' : 's'}`;
+            } else if (selectedCategory !== "Todos") {
+                resultsCounter.textContent = `Mostrando ${filteredProducts.length} producto${filteredProducts.length === 1 ? '' : 's'} en la categoría "${selectedCategory}"`;
+            } else {
+                resultsCounter.textContent = `Mostrando ${filteredProducts.length} producto${filteredProducts.length === 1 ? '' : 's'} del catálogo completo`;
+            }
+
+            // Manejo de Estado Vacío
+            if (filteredProducts.length === 0) {
+                productGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+                productGrid.classList.remove('hidden');
+            }
+
+            // Crear el HTML de las tarjetas
+            productGrid.innerHTML = filteredProducts.map(product => {
+                const isFavorite = favoriteProductIds.includes(product.id);
+                
+                // Generar estrellas
+                let starsHTML = "";
+                const fullStars = Math.floor(product.rating);
+                const hasHalfStar = product.rating % 1 !== 0;
+                
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= fullStars) {
+                        starsHTML += `<i data-lucide="star" class="w-4 h-4 fill-current"></i>`;
+                    } else if (i === fullStars + 1 && hasHalfStar) {
+                        starsHTML += `<i data-lucide="star-half" class="w-4 h-4 fill-current"></i>`;
+                    } else {
+                        starsHTML += `<i data-lucide="star" class="w-4 h-4 text-slate-200"></i>`;
+                    }
+                }
+
+                return `
+                    <article class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group h-full">
+                        
+                        <!-- Imagen y Acciones Flotantes -->
+                        <div class="relative bg-slate-100 aspect-[4/3] overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
+                            <img src="${product.image}" alt="${product.title}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Badges -->
+                            <div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 text-slate-800 border border-slate-200/40 shadow-sm uppercase tracking-wide">
+                                    ${product.category}
+                                </span>
+                                ${product.isFeatured ? `
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-sm flex items-center gap-1 uppercase tracking-wide">
+                                        <i data-lucide="sparkles" class="w-3 h-3"></i> Destacado
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Botón Favorito Flotante -->
+                            <button onclick="event.stopPropagation(); toggleFavorite('${product.id}', this);" 
+                                class="absolute top-3 right-3 p-2.5 rounded-full bg-white/90 hover:bg-white text-slate-600 hover:text-rose-500 shadow-sm active:scale-95 transition-all duration-300 border border-slate-100 group/favBtn"
+                                aria-label="Guardar en favoritos">
+                                <i data-lucide="heart" class="w-4 h-4 transition-all duration-300 ${isFavorite ? 'fill-rose-500 text-rose-500 heart-bounce' : 'text-slate-500 hover:scale-110'}"></i>
+                            </button>
+                        </div>
+
+                        <!-- Contenido de la Tarjeta -->
+                        <div class="p-5 flex-grow flex flex-col justify-between">
+                            <div>
+                                <!-- Calificación -->
+                                <div class="flex items-center gap-1 text-amber-400 mb-2">
+                                    <div class="flex">${starsHTML}</div>
+                                    <span class="text-xs font-semibold text-slate-500 ml-1">${product.rating}</span>
+                                </div>
+
+                                <!-- Título -->
+                                <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300 line-clamp-2 leading-snug cursor-pointer mb-2" onclick="openQuickView('${product.id}')">
+                                    ${product.title}
+                                </h3>
+
+                                <!-- Descripción -->
+                                <p class="text-slate-500 text-sm line-clamp-3 leading-relaxed mb-4">
+                                    ${product.description}
+                                </p>
+                            </div>
+
+                            <!-- Precio y Botón de Compra -->
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4 mt-auto">
+                                <div class="flex flex-col">
+                                    <span class="text-xs text-slate-400 font-medium">Precio recomendado</span>
+                                    <span class="text-lg sm:text-xl font-extrabold text-slate-900">$${product.price.toFixed(2)}</span>
+                                </div>
+                                
+                                <a href="${product.affiliateLink}" target="_blank" rel="noopener noreferrer" 
+                                    class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md shadow-emerald-600/10 hover:shadow-emerald-500/20 active:scale-95 transition-all duration-300 flex items-center gap-1.5 group/buy">
+                                    <span>Ver Oferta</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/buy:translate-x-0.5 group-hover/buy:-translate-y-0.5 transition-transform duration-300"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </article>
+                `;
+            }).join('');
+
+            // Actualizar iconos de lucide agregados dinámicamente
+            lucide.createIcons();
+        }
+
+        // --- 8. MANEJO DE FAVORITOS (localStorage) ---
+        function toggleFavorite(productId, buttonElement) {
+            const index = favoriteProductIds.indexOf(productId);
+            const product = products.find(p => p.id === productId);
+
+            if (index > -1) {
+                // Remover de favoritos
+                favoriteProductIds.splice(index, 1);
+                showToast(`Eliminado de favoritos: ${product.title}`, 'info');
+            } else {
+                // Agregar a favoritos
+                favoriteProductIds.push(productId);
+                showToast(`¡Añadido a tus favoritos! ❤️ ${product.title}`, 'success');
+            }
+
+            // Guardar en localStorage
+            localStorage.setItem('dealsflow_favorites', JSON.stringify(favoriteProductIds));
+            
+            // Actualizar interfaz
+            updateFavoritesUI();
+            
+            // Si el botón flotante fue presionado, actualizar el corazón de la tarjeta con animación
+            if (buttonElement) {
+                const icon = buttonElement.querySelector('i');
+                if (icon) {
+                    const isFavorite = favoriteProductIds.includes(productId);
+                    if (isFavorite) {
+                        icon.classList.add('fill-rose-500', 'text-rose-500', 'heart-bounce');
+                        icon.classList.remove('text-slate-500');
+                    } else {
+                        icon.classList.remove('fill-rose-500', 'text-rose-500', 'heart-bounce');
+                        icon.classList.add('text-slate-500');
+                    }
+                }
+            }
+
+            // Si el modal está abierto y corresponde al mismo producto, actualizar el botón del modal
+            if (activeModalProductId === productId) {
+                updateModalFavoriteBtnState();
+            }
+
+            // Si estamos en la pestaña de "Solo Favoritos", refrescar el grid para remover la tarjeta
+            if (showOnlyFavorites) {
+                renderProductGrid();
+            }
+        }
+
+        function updateFavoritesUI() {
+            const count = favoriteProductIds.length;
+            
+            // Badge contador
+            if (count > 0) {
+                favoritesBadge.textContent = count;
+                favoritesBadge.classList.remove('opacity-0', 'scale-50');
+                favoritesBadge.classList.add('opacity-100', 'scale-100');
+                headerHeartIcon.classList.add('fill-rose-500', 'text-rose-500');
+                headerHeartIcon.classList.remove('text-slate-400');
+            } else {
+                favoritesBadge.classList.add('opacity-0', 'scale-50');
+                favoritesBadge.classList.remove('opacity-100', 'scale-100');
+                headerHeartIcon.classList.remove('fill-rose-500', 'text-rose-500');
+                headerHeartIcon.classList.add('text-slate-400');
+            }
+
+            // Actualizar estilo del botón del header
+            if (showOnlyFavorites) {
+                favoritesToggleBtn.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
+                favoritesToggleBtn.classList.remove('bg-white', 'text-slate-700');
+                favoritesBtnText.textContent = "Ver Todos";
+            } else {
+                favoritesToggleBtn.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
+                favoritesToggleBtn.classList.add('bg-white', 'text-slate-700');
+                favoritesBtnText.textContent = "Mis Favoritos";
+            }
+        }
+
+        // --- 9. MODAL DE VISTA RÁPIDA (QUICK VIEW) ---
+        function openQuickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            activeModalProductId = productId;
+
+            // Rellenar contenido del modal
+            modalProductImage.src = product.image;
+            modalProductImage.alt = product.title;
+            modalProductCategory.textContent = product.category;
+            modalProductTitle.textContent = product.title;
+            modalProductPrice.textContent = `$${product.price.toFixed(2)}`;
+            modalProductDescription.textContent = product.description;
+            modalProductRating.textContent = product.rating.toFixed(1);
+
+            // Badge de destacado
+            if (product.isFeatured) {
+                modalFeaturedBadge.classList.remove('hidden');
+            } else {
+                modalFeaturedBadge.classList.add('hidden');
+            }
+
+            // Generar estrellas para el modal
+            let starsHTML = "";
+            const fullStars = Math.floor(product.rating);
+            const hasHalfStar = product.rating % 1 !== 0;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    starsHTML += `<i data-lucide="star" class="w-4 h-4 fill-current"></i>`;
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    starsHTML += `<i data-lucide="star-half" class="w-4 h-4 fill-current"></i>`;
+                } else {
+                    starsHTML += `<i data-lucide="star" class="w-4 h-4 text-slate-200"></i>`;
+                }
+            }
+            modalStarsContainer.innerHTML = starsHTML;
+
+            // Rellenar especificaciones
+            modalSpecsList.innerHTML = product.specs.map(spec => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span>${spec}</span>
+                </li>
+            `).join('');
+
+            // Configurar enlace de compra
+            modalBuyLink.href = product.affiliateLink;
+
+            // Estado del botón favoritos en el modal
+            updateModalFavoriteBtnState();
+
+            // Mostrar modal
+            quickViewModal.classList.remove('hidden');
+            // Forzar reflow para animación
+            void quickViewModal.offsetWidth;
+            quickViewModal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.classList.add('overflow-hidden');
+
+            lucide.createIcons();
+        }
+
+        function closeQuickView() {
+            quickViewModal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('overflow-hidden');
+            activeModalProductId = null;
+            setTimeout(() => {
+                quickViewModal.classList.add('hidden');
+            }, 300);
+        }
+
+        function updateModalFavoriteBtnState() {
+            if (!activeModalProductId) return;
+            const isFavorite = favoriteProductIds.includes(activeModalProductId);
+            
+            if (isFavorite) {
+                modalHeartIcon.classList.add('fill-rose-500', 'text-rose-500', 'heart-bounce');
+                modalHeartIcon.classList.remove('text-slate-500');
+                modalFavoriteBtn.classList.add('border-rose-100', 'bg-rose-50/50');
+            } else {
+                modalHeartIcon.classList.remove('fill-rose-500', 'text-rose-500', 'heart-bounce');
+                modalHeartIcon.classList.add('text-slate-500');
+                modalFavoriteBtn.classList.remove('border-rose-100', 'bg-rose-50/50');
+            }
+        }
+
+        // --- 10. SISTEMA DE TOAST NOTIFICATIONS ---
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-slate-900' : 'bg-slate-800';
+            const iconColor = type === 'success' ? 'text-emerald-400' : 'text-sky-400';
+            const iconName = type === 'success' ? 'check-circle' : 'info';
+
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-white text-sm ${bgColor} transition-all duration-300 transform translate-y-4 opacity-0 pointer-events-auto border border-slate-700/50`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0"></i>
+                <span class="font-medium">${message}</span>
+            `;
+
+            toastContainer.appendChild(toast);
+            lucide.createIcons();
+
+            // Trigger animacion entrada
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            // Remoción automática tras 3.5 segundos
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // --- 11. CONFIGURACIÓN DE EVENT LISTENERS ---
+        function setupEventListeners() {
+            
+            // Búsqueda en escritorio
+            desktopSearchInput.addEventListener('input', (e) => {
+                currentSearchQuery = e.target.value;
+                mobileSearchInput.value = currentSearchQuery; // Sincronizar con móvil
+                renderProductGrid();
+            });
+
+            // Búsqueda en móvil
+            mobileSearchInput.addEventListener('input', (e) => {
+                currentSearchQuery = e.target.value;
+                desktopSearchInput.value = currentSearchQuery; // Sincronizar con escritorio
+                renderProductGrid();
+            });
+
+            // Ordenación
+            sortBySelect.addEventListener('change', (e) => {
+                currentSortBy = e.target.value;
+                renderProductGrid();
+            });
+
+            // Toggle Pestaña Favoritos
+            favoritesToggleBtn.addEventListener('click', () => {
+                showOnlyFavorites = !showOnlyFavorites;
+                updateFavoritesUI();
+                renderProductGrid();
+            });
+
+            // Resetear todos los filtros
+            resetFiltersBtn.addEventListener('click', () => {
+                currentSearchQuery = "";
+                desktopSearchInput.value = "";
+                mobileSearchInput.value = "";
+                selectedCategory = "Todos";
+                currentSortBy = "featured";
+                sortBySelect.value = "featured";
+                showOnlyFavorites = false;
+                
+                renderFilters();
+                updateFavoritesUI();
+                renderProductGrid();
+            });
+
+            // Botones de cerrar modal
+            closeModalBtn.addEventListener('click', closeQuickView);
+            
+            // Cerrar modal al hacer clic en el backdrop
+            quickViewModal.querySelector('.fixed.inset-0.bg-slate-900\\/60').addEventListener('click', closeQuickView);
+
+            // Botón favorito en el modal
+            modalFavoriteBtn.addEventListener('click', () => {
+                if (activeModalProductId) {
+                    toggleFavorite(activeModalProductId, null);
+                }
+            });
+
+            // Mobile Filter Btn (Dropdown / Anchor scroll a la sección)
+            document.getElementById('mobileFilterBtn').addEventListener('click', () => {
+                const el = document.getElementById('directory');
+                el.scrollIntoView({ behavior: 'smooth' });
+                showToast("Filtra usando los tags de categorías horizontales debajo del título.", "info");
+            });
+
+            // Escuchar la tecla de Escape para cerrar modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && activeModalProductId) {
+                    closeQuickView();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Lead {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  source      String   @default("direct") // 'inline' or 'exit-intent'
+  interest    String?                     // Categoría de interés
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  createdAt   DateTime @default(now())
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id            String           @id @default(cuid())
+  slug          String           @unique
+  title         String
+  description   String
+  price         Decimal?
+  currency      String?          @default("USD")
+  image         String
+  categoryId    String
+  category      Category         @relation(fields: [categoryId], references: [id])
+  affiliateLink String
+  isFeatured    Boolean          @default(false)
+  rating        Float?           @default(5.0)
+  specs         String[]
+  pros          String[]
+  cons          String[]
+  status        String           @default("published") // 'draft' o 'published'
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  clicks        AffiliateClick[]
+}
+
+model AffiliateClick {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id])
+  referrer    String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+}
+
+model BestOfList {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  productIds  String[] // Array ordenado de IDs de productos en el ranking
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PageView {
+  id          String   @id @default(uuid())
+  pagePath    String
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  createdAt   DateTime @default(now())
+}
